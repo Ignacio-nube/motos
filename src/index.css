@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+/* ── Google Fonts ─────────────────────────────────────────────────────────── */
+/* Syne (display) + Plus Jakarta Sans (body) loaded via index.html CDN link   */
+
+/* ── Design Tokens ────────────────────────────────────────────────────────── */
+@theme {
+  /* Colors */
+  --color-bg:           #0D0F14;
+  --color-surface:      #141720;
+  --color-border:       #1E2330;
+  --color-primary:      #00FF88;
+  --color-primary-dark: #00CC6A;
+  --color-secondary:    #FFB800;
+  --color-text:         #F0F2F7;
+  --color-muted:        #8892A4;
+
+  /* Admin panel specific */
+  --color-sidebar:      #111318;
+  --color-card:         #161B24;
+  --color-danger:       #FF4D4D;
+  --color-warning:      #FFB800;
+
+  /* Fonts */
+  --font-display: 'Clash Display', 'Syne', sans-serif;
+  --font-sans:    'Plus Jakarta Sans', sans-serif;
+}
+
+/* ── Forced dark baseline ─────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: only dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0D0F14;
+  color: #F0F2F7;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Typography helpers ───────────────────────────────────────────────────── */
+.font-display {
+  font-family: 'Clash Display', 'Syne', sans-serif;
+}
+
+/* ── Scrollbar (dark, minimal) ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0D0F14; }
+::-webkit-scrollbar-thumb { background: #1E2330; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2a3045; }
+
+/* ── Keyframes ────────────────────────────────────────────────────────────── */
+
+/* Shimmer sweep on cards */
+@keyframes shimmer {
+  0%   { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(200%)  skewX(-15deg); }
+}
+
+/* Speed lines for hero */
+@keyframes speedline {
+  0%   { transform: scaleX(0) translateX(-100%); opacity: 0; }
+  20%  { opacity: 0.6; }
+  100% { transform: scaleX(1) translateX(0);     opacity: 0; }
+}
+
+/* Pulsing glow on primary elements */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 10px 0px rgba(0,255,136,0.3); }
+  50%       { box-shadow: 0 0 24px 6px rgba(0,255,136,0.5); }
+}
+
+/* Counter count-up fade */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Heart pop */
+@keyframes heart-pop {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.4); }
+  60%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+/* Slide in from bottom */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Fade in */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Utility classes ──────────────────────────────────────────────────────── */
+.animate-shimmer        { animation: shimmer 1.5s ease-in-out infinite; }
+.animate-speedline      { animation: speedline 2.5s ease-in-out infinite; }
+.animate-glow-pulse     { animation: glow-pulse 2s ease-in-out infinite; }
+.animate-count-up       { animation: count-up 0.5s ease-out forwards; }
+.animate-heart-pop      { animation: heart-pop 0.4s ease-out forwards; }
+.animate-slide-up       { animation: slide-up 0.4s ease-out forwards; }
+.animate-fade-in        { animation: fade-in 0.3s ease-out forwards; }
+
+/* ── Card shimmer overlay ─────────────────────────────────────────────────── */
+.card-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.card-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(0,255,136,0.08) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%) skewX(-15deg);
+  pointer-events: none;
+  transition: none;
+}
+.card-shimmer:hover::after {
+  animation: shimmer 0.8s ease-out forwards;
+}
+
+/* ── Glassmorphism navbar ─────────────────────────────────────────────────── */
+.glass {
+  background: rgba(13,15,20,0.75);
+  backdrop-filter: blur(20px) saturate(1.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  border-bottom: 1px solid rgba(30,35,48,0.8);
+}
+
+/* ── Neon glow text ───────────────────────────────────────────────────────── */
+.text-neon {
+  color: #00FF88;
+  text-shadow: 0 0 20px rgba(0,255,136,0.5), 0 0 40px rgba(0,255,136,0.2);
+}
+
+/* ── Dual range slider ────────────────────────────────────────────────────── */
+.range-track {
+  position: relative;
+  height: 4px;
+  background: #1E2330;
+  border-radius: 2px;
+}
+.range-fill {
+  position: absolute;
+  height: 100%;
+  background: #00FF88;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+input[type='range'].dual-range {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background: transparent;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+}
+input[type='range'].dual-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #00FF88;
+  border: 2px solid #0D0F14;
+  box-shadow: 0 0 8px rgba(0,255,136,0.5);
+  cursor: pointer;
+  pointer-events: all;
+}
+input[type='range'].dual-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #00FF88;
+  border: 2px solid #0D0F14;
+  box-shadow: 0 0 8px rgba(0,255,136,0.5);
+  cursor: pointer;
+  pointer-events: all;
+}
+input[type='range'].dual-range:focus {
+  outline: none;
+}
+input[type='range'].dual-range:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(0,255,136,0.3), 0 0 8px rgba(0,255,136,0.5);
+}
+
+/* ── Focus ring override ──────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #00FF88;
+  outline-offset: 2px;
+}
+
+/* ── Selection color ──────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(0,255,136,0.25);
+  color: #F0F2F7;
+}
+
+/* ── Shimmer skeleton loader ──────────────────────────────────────────────── */
+@keyframes skeleton-sweep {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200%  0; }
+}
+
+.shimmer-skeleton {
+  background: linear-gradient(
+    90deg,
+    #1E2330 25%,
+    #2a3045 50%,
+    #1E2330 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-sweep 1.4s ease-in-out infinite;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Pulse dot (semáforos de fuentes caídas) ──────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(255,77,77,0.4); }
+  50%       { opacity: 0.8; transform: scale(1.15); box-shadow: 0 0 0 5px rgba(255,77,77,0); }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+/* ── Admin sidebar transition ─────────────────────────────────────────────── */
+.admin-sidebar-collapsed .sidebar-label {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ── Hero particle float ──────────────────────────────────────────────────── */
+@keyframes float-particle {
+  0%   { transform: translate(0, 0)       scale(1);   opacity: 0; }
+  10%  { opacity: 0.6; }
+  50%  { transform: translate(var(--dx), var(--dy)) scale(1.2); opacity: 0.4; }
+  90%  { opacity: 0.2; }
+  100% { transform: translate(calc(var(--dx)*2), calc(var(--dy)*2)) scale(0.8); opacity: 0; }
+}
+
+/* ── Animated gradient text ───────────────────────────────────────────────── */
+@keyframes gradient-text {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+
+/* ── Counter pulse ring ───────────────────────────────────────────────────── */
+@keyframes counter-pulse-ring {
+  0%, 100% { transform: scale(0.95); opacity: 0.5; }
+  50%       { transform: scale(1.05); opacity: 0.8; }
+}
+
+/* ── Utility: animated gradient text ─────────────────────────────────────── */
+.text-gradient-animate {
+  background: linear-gradient(90deg, #00FF88, #FFB800, #00FF88);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-text 3s ease infinite;
+}
+
+/* ── Hero search pill focus glow ──────────────────────────────────────────── */
+.hero-search-pill:focus-within {
+  box-shadow: 0 0 0 2px rgba(0,255,136,0.3), 0 8px 32px rgba(0,255,136,0.15);
+  border-color: rgba(0,255,136,0.4) !important;
+}
+
+/* ── Hide scrollbar ───────────────────────────────────────────────────────── */
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── KM range single slider ───────────────────────────────────────────────── */
+input[type='range'].km-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: #1E2330;
+  outline: none;
+}
+input[type='range'].km-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #00FF88;
+  border: 2px solid #0D0F14;
+  box-shadow: 0 0 8px rgba(0,255,136,0.6);
+  cursor: pointer;
+}
+input[type='range'].km-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #00FF88;
+  border: 2px solid #0D0F14;
+  box-shadow: 0 0 8px rgba(0,255,136,0.6);
+  cursor: pointer;
+}
+input[type='range'].km-range:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(0,255,136,0.25), 0 0 8px rgba(0,255,136,0.6);
+}

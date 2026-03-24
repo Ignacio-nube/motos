@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="none" viewBox="0 0 256 256">
+<!-- SVG created with Arrow, by QuiverAI (https://quiver.ai) -->
+  <path d="m174.8 28.99c-23.03 0-41.77 8.96-54.43 23.28h-26.29l-28.45 20.48h38.76c7.45 0 11.75 9.01 7.28 15.71-2.12 3.35-5.26 4.9-8.2 4.9h-66.54l-28.91 20.48h83.12c7.87 0 11.3 7.95 8.83 13.94-1.74 4.38-5.71 6.8-9.04 6.8h-7.45l-28.54 19.33h66.16c16.83 28.9 53.7 71.08 53.7 71.08s73.22-74.73 73.22-120.3c0-40.03-31.79-75.68-73.22-75.68z" fill="#000" stroke="#00FF94" stroke-miterlimit="10" stroke-width="4"/>
+  <path d="m174.5 149.4c26.24 0 47.13-22.63 46.52-46.66 0-25.3-21.3-47.13-46.52-47.13s-47.04 21.83-47.04 47.6c0 24.56 20.26 46.19 47.04 46.19z" fill="url(#paint0_radial_109_109)" stroke="#00FF94" stroke-miterlimit="10" stroke-width="4"/>
+  <path d="m174.3 123.8c12.03 0 20.68-11.07 20.45-20.17 0-11.7-9.33-20.72-20.45-20.43-11.12 0-20.65 10.01-20.65 20.73s9.12 19.87 20.65 19.87z" fill="#00FF94"/>
+  <defs>
+    <radialGradient id="paint0_radial_109_109" cx="0" cy="0" r="1" gradientTransform="translate(174.2 103.1) scale(47.31 47.66)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00FF94" stop-opacity=".7" offset="0"/>
+      <stop stop-color="#00FF94" stop-opacity=".25" offset=".7135"/>
+      <stop stop-color="#00FF94" stop-opacity="0" offset="1"/>
+    </radialGradient>
+  </defs>
+</svg>
